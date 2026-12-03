@@ -8,7 +8,7 @@
  */
 
 import { readFileSync } from "node:fs";
-import { Connection, Keypair, LAMPORTS_PER_SOL, PublicKey } from "@solana/web3.js";
+import { Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, SystemProgram } from "@solana/web3.js";
 import {
   createMint,
   getOrCreateAssociatedTokenAccount,
@@ -16,7 +16,8 @@ import {
 } from "@solana/spl-token";
 import { PrecisionPoolClient } from "./client.ts";
 import { SOL_USD_FEED_ID } from "./codec.ts";
-import { HermesAuthError, HermesSettlementClient } from "./hermes.ts";
+import { HermesAuthError } from "./errors.ts";
+import { HermesSettlementClient } from "./hermes.ts";
 import { price1e8ToUsd, score, usdToPrice1e8 } from "./math.ts";
 import { suggestPoolEntry } from "./phoenix.ts";
 import { postUpdateAndSettle } from "./pyth.ts";
@@ -87,6 +88,14 @@ async function main() {
   const traders = [];
   for (const plan of plans) {
     const trader = Keypair.generate();
+    // The program makes the trader pay entry-account rent, so the fee payer tops them up.
+    await client.send(payer, [
+      SystemProgram.transfer({
+        fromPubkey: payer.publicKey,
+        toPubkey: trader.publicKey,
+        lamports: 2_000_000,
+      }),
+    ]);
     const token = await getOrCreateAssociatedTokenAccount(connection, payer, mint, trader.publicKey);
     await mintTo(connection, payer, mint, token.address, payer, 10_000_000);
     const signature = await client.enterPool(

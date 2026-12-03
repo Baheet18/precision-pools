@@ -27,7 +27,7 @@ FUNDED=0
 for attempt in 1 2 3 4; do
   BALANCE="$(solana balance keypairs/devnet-deployer.json --url https://api.devnet.solana.com | awk '{print $1}')"
   echo "Balance ${BALANCE} SOL"
-  if python3 -c "import sys; sys.exit(0 if float(sys.argv[1]) >= 2 else 1)" "$BALANCE"; then
+  if python3 -c "import sys; sys.exit(0 if float(sys.argv[1]) >= 0.75 else 1)" "$BALANCE"; then
     FUNDED=1
     break
   fi

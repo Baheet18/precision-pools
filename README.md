@@ -39,17 +39,12 @@ Declared id, also in `Anchor.toml` and `sdk/codec.ts`:
 
 `qJuxmeLCLwMwjQCAnan2GAanW4cU6DRqEsYEWf5yZj5`
 
-This build was not deployed. The public devnet RPC faucet is closed. `requestAirdrop` returns HTTP 410, and `solana airdrop` reports that as a rate limit. The local deployer `8NmHXaYFsbWDyKvtgWNg62q3vvfp1hAd5EFU7HT1pFve` had 0 SOL, and program rent is about 0.70 SOL before fees, so `solana program deploy` stopped with insufficient funds. No devnet transaction signatures exist yet.
+Deployed to devnet from `8NmHXaYFsbWDyKvtgWNg62q3vvfp1hAd5EFU7HT1pFve` (0.98 SOL was enough; program rent is about 0.70 SOL).
 
-Fund that deployer (the keypair is `keypairs/devnet-deployer.json` and is not committed), then run:
+- Program: https://explorer.solana.com/address/qJuxmeLCLwMwjQCAnan2GAanW4cU6DRqEsYEWf5yZj5?cluster=devnet
+- Deploy transaction: https://explorer.solana.com/tx/4y9LV5hbuaQym6ijppSTPSh3ze7FJR6KHczw7wkvibPCchEFTNP1GeUB6cKyUeB1VC1Go3CjfEbpbTEVNFRff5KU?cluster=devnet
 
-```bash
-bash scripts/deploy-devnet.sh
-```
-
-The matching program keypair is `keypairs/program-keypair.json`, also not committed. If that file is missing, the script generates a new address and tells you to copy it into `declare_id!`, `Anchor.toml`, and `sdk/codec.ts` before building.
-
-A human can request devnet SOL at `https://faucet.solana.com`. The public faucet page asks agents not to use it. `devnet-pow` 0.1.4 is the documented programmatic faucet, but it does not compile on Rust 1.97 (`wasm-bindgen` 0.2.86).
+`bash scripts/deploy-devnet.sh` repeats the deploy. The program keypair is `keypairs/program-keypair.json` and is not committed. If that file is missing, the script generates a new address and tells you to copy it into `declare_id!`, `Anchor.toml`, and `sdk/codec.ts` before building. The public devnet RPC faucet is still closed (`requestAirdrop` returns HTTP 410).
 
 ## Tests
 
@@ -70,9 +65,19 @@ npm test
 npm run simulate
 ```
 
-The script loads `keypairs/devnet-deployer.json`, creates a 6-decimal SPL mint, and prints it as test USDC. It opens the 3-minute demo (sigma 150 bps, lock after 1 minute, settle after 3 minutes) and a weekly SOL pool (sigma 600 bps, lock 24 hours before a settlement one week out). It enters three wallets: an exact target at the Phoenix SOL mark, a 2% miss, and a 15% miss, with builder codes `PHOENIX_PLUGIN`, `DIRECT`, and `DEMO_WIDE`. It also places one weekly entry.
+The script loads `keypairs/devnet-deployer.json`, creates a 6-decimal SPL mint, and prints it as test USDC. It opens the 3-minute demo (sigma 150 bps, lock after 1 minute, settle after 3 minutes) and a weekly SOL pool (sigma 600 bps, lock 24 hours before a settlement one week out). It enters three wallets: an exact target at the Phoenix SOL mark, a 2% miss, and a 15% miss, with builder codes `PHOENIX_PLUGIN`, `DIRECT`, and `DEMO_WIDE`. It also places one weekly entry. Each trader is sent a little SOL first, because the program charges entry-account rent to that wallet.
 
 Settlement needs `PYTH_API_KEY`. Hermes has required `Authorization: Bearer` since 26 August 2026. Without the key the script leaves the pools and entries in place and prints the reason. With a key it waits for the window, fetches the signed SOL/USD update from `https://hermes.pyth.network`, posts a `PriceUpdateV2` through `@pythnetwork/pyth-solana-receiver`, calls `settle_pool`, scores every entry, claims, and prints the payout table with devnet explorer links.
+
+A run on 3 December 2026 stopped before settlement, as expected with no Pyth key. Accounts from that run:
+
+- Test USDC mint `GpPS7fywMeTbRGVmYSB3wrfhfUfHFDyxnoJtWwmn7CFu`: https://explorer.solana.com/address/GpPS7fywMeTbRGVmYSB3wrfhfUfHFDyxnoJtWwmn7CFu?cluster=devnet
+- Demo pool `CLrkcLoQrGwsWNvQhMxpRuLHTnpVDMQkjdawbrokdmPo` (init `3uurh5QruJD3Jks2EGR4Z8VaKF4ryABgSET7T4Sb9gNnfdTeheFUh8G7TGXuoqtpeowEVaQD3qMoiZND7vg6yZP`): https://explorer.solana.com/address/CLrkcLoQrGwsWNvQhMxpRuLHTnpVDMQkjdawbrokdmPo?cluster=devnet
+- Exact entry `7m7TEW9A2zQ4yBpmyDWvv6aQ2DcAdFSxCKxjEoCvx7zq` (`PHOENIX_PLUGIN`, enter `3m93QbhVGvkNmjRFHStrWijnzWcoyUP2miSz5bnKhU6WG8TFMT5VBLhvDLc4qS63M1ZjvjS4314a4rs1fT3cVjNG`): https://explorer.solana.com/address/7m7TEW9A2zQ4yBpmyDWvv6aQ2DcAdFSxCKxjEoCvx7zq?cluster=devnet
+- Moderate entry `64VF5wrW5ek2u4rX68G1Prf1gQaytBDAv5uHM1MGr5Ud` (`DIRECT`, enter `51PTyiEYA7GCMoEFUJ6JDDBJa6QM8e7tBjvorsvufVsbEvxgzSa79ztkRwShkcjriPFVV8YSuqtfhHcfgdk38G2N`): https://explorer.solana.com/address/64VF5wrW5ek2u4rX68G1Prf1gQaytBDAv5uHM1MGr5Ud?cluster=devnet
+- Wide entry `FAvzhDkXVr81w2npB9HwAbWq6PrfKqD4wEBqm8BBxxqG` (`DEMO_WIDE`, enter `2xXdosE8S3fVwhTMFUs2BG34BDSAk2axb3Lmy68xSn1BemEEkShz9AxxK4UY9b8dKgv8e8QD5oEa9BjdYwj9qonU`): https://explorer.solana.com/address/FAvzhDkXVr81w2npB9HwAbWq6PrfKqD4wEBqm8BBxxqG?cluster=devnet
+- Weekly pool `6URwTqu2A6CfgKajeQ2J34xjz2EABTnC3hvQGVHok5qa` (init `3XVs3jSVaTRJsdurDBBJ8W7qXvUaTVSTVBhP882h2aVLg2t14iE7WSwt2YPyErE7yqyHNXifGMuTSeeDEpB2KmC2`): https://explorer.solana.com/address/6URwTqu2A6CfgKajeQ2J34xjz2EABTnC3hvQGVHok5qa?cluster=devnet
+- Weekly entry `8cJm26R7sNuhMhRjchpCGp2aPcqKNMX4Au94GPhLkpff` (enter `55cZfGVAgMArkEVCf5T3UiCBjfF9DEKHVbwDfJ3GeuXxuD93WW4k6wxTWeq5MJd6kgJkJJTwMYrxkEnNSB5yu4Lt`): https://explorer.solana.com/address/8cJm26R7sNuhMhRjchpCGp2aPcqKNMX4Au94GPhLkpff?cluster=devnet
 
 `npm run simulate` first runs `scripts/prepare-node-client.mjs`. Pyth's 0.17 JavaScript package does not load under plain Node: two import paths omit a file extension, and `jito-ts` expects `rpc-websockets` 7.5.1. The script patches the local `node_modules` copy only.
 
@@ -82,7 +87,7 @@ Settlement needs `PYTH_API_KEY`. Hermes has required `Authorization: Bearer` sin
 - The SOL/USD feed id, the 30 second window, the refund delay, and the payout maths in those tests are the same rules as the program.
 - Phoenix calls are mainnet reads against `https://perp-api.phoenix.trade`. Nothing is signed there. On 3 December 2026 the SOL perp's symbol in `GET /v1/view/exchange/markets` is `SOL`, not `SOL-PERP` (`SOL-PERP` is a 404). That list has no mark price. The mark is `GET /v1/market/SOL/mark-price`. Take-profit triggers are on `GET /v1/trader/state/{pubkey}`, under `snapshot.subaccounts[].triggers[]`. An empty trader omits that array. Saved copies of those responses are in `sdk/fixtures/`.
 - The demo mint is a new SPL token with 6 decimals. It is test USDC in name only. It is not Circle USDC and it is not redeemable.
-- The program was not deployed to devnet in this session, for the faucet reason above. `sdk/simulate.ts` was not able to land entries either, because the same wallet has no SOL.
+- The program is deployed on devnet at the id above. The demo mint, pools, and entries from the unsettle run are the accounts listed under Devnet demo. Settlement itself has not been run on those pools.
 
 ## What a frontend would add
 
