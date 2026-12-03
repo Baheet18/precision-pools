@@ -1,0 +1,22 @@
+# Rust / Anchor
+target/
+.anchor/
+test-ledger/
+.localnet/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Secrets and local keypairs. Never commit these.
+keypairs/
+.env
+.env.*
+*.keypair.json
+deployer-keypair.json
+program-keypair.json
+
+# OS / editor
+.DS_Store
+*.log
