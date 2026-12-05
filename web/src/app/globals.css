@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #F7F6F2;
+    color: #14191F;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Calm overrides for @solana/wallet-adapter-react-ui */
+.wallet-adapter-button-trigger {
+  background-color: #0F766E !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-sans), system-ui, sans-serif !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  height: 2.375rem !important;
+  padding: 0 1rem !important;
+  border-radius: 0.5rem !important;
+  line-height: 1 !important;
+  transition: background-color 150ms ease !important;
+}
+
+.wallet-adapter-button-trigger:hover:not([disabled]) {
+  background-color: #115E59 !important;
+}
+
+.wallet-adapter-modal-wrapper {
+  background-color: #FFFFFF !important;
+  color: #14191F !important;
+  border: 1px solid #E6E3DC !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 20px 50px rgba(20, 25, 31, 0.14) !important;
+}
+
+.wallet-adapter-modal-title {
+  color: #14191F !important;
+  font-weight: 600 !important;
+}
+
+.wallet-adapter-modal-list .wallet-adapter-button {
+  color: #14191F !important;
+  border-radius: 0.625rem !important;
+}
+
+.wallet-adapter-modal-list .wallet-adapter-button:hover {
+  background-color: #F7F6F2 !important;
+}
+
+.wallet-adapter-modal-button-close {
+  background-color: #F7F6F2 !important;
+}
