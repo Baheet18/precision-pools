@@ -112,7 +112,10 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const connection = new Connection(SOLANA_RPC_URL, "confirmed");
+    const rpcUrl = (
+      process.env.HELIUS_RPC_URL?.trim() || SOLANA_RPC_URL
+    ).replace("mainnet.helius-rpc.com", "devnet.helius-rpc.com");
+    const connection = new Connection(rpcUrl, "confirmed");
     const mintInfo = await getMint(connection, mint, "confirmed");
     if (
       !mintInfo.mintAuthority ||

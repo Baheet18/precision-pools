@@ -14,7 +14,11 @@ import { HermesSettlementClient } from "../sdk/hermes.ts";
 import { price1e8ToUsd } from "../sdk/math.ts";
 import { postUpdateAndSettle } from "../sdk/pyth.ts";
 
-const DEVNET = process.env.SOLANA_RPC_URL || "https://api.devnet.solana.com";
+const DEVNET = (
+  process.env.HELIUS_RPC_URL ||
+  process.env.SOLANA_RPC_URL ||
+  "https://api.devnet.solana.com"
+).replace("mainnet.helius-rpc.com", "devnet.helius-rpc.com");
 const ENTRY_DISC = Buffer.from([63, 18, 152, 113, 215, 246, 221, 250]);
 
 async function main() {
