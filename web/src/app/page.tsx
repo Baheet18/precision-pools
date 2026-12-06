@@ -137,11 +137,12 @@ export default function HomePage() {
       {/* Airy Editorial Hero */}
       <section className="mx-auto max-w-2xl pt-4 text-center sm:pt-8">
         <h1 className="font-serif text-4xl font-normal tracking-tight text-ink sm:text-[54px] sm:leading-[1.06]">
-          Exact price markets.
+          Precision is the edge.
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
-          Predict the exact closing price at expiry. Closer calls take a bigger
-          share of the pool.
+          Stake on the exact closing price of crypto&apos;s most liquid assets.
+          No leverage, no stop-outs: the closer your number lands to expiry, the
+          larger your share of the pot.
         </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -296,28 +297,32 @@ export default function HomePage() {
         </div>
 
         {/* Interactive drag slider right under the preview curve */}
-        <div className="mt-2 flex flex-col gap-2 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
-          <label className="flex flex-1 items-center gap-3 text-xs text-muted">
-            <span className="shrink-0 font-medium text-ink">Try moving your call</span>
+        <div className="mt-2 space-y-3 border-t border-line pt-4">
+          <p className="text-xs leading-relaxed text-muted">
+            Move the marker to see how proximity pays. Every cent closer to
+            expiry shifts the curve in your favour.
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <input
               type="range"
+              aria-label="Move target price marker"
               min={minAxis + 1}
               max={maxAxis - 1}
               step={0.1}
               value={clampedCall}
               onChange={(e) => setHeroCallUsd(Number(e.target.value))}
-              className="vernier-slider w-full max-w-xs"
+              className="vernier-slider w-full sm:max-w-sm"
             />
-          </label>
-          {featuredPool && (
-            <Link
-              href={`/markets/${featuredPool.address.toBase58()}?target=${clampedCall.toFixed(2)}`}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-royal hover:underline"
-            >
-              Stake on {formatUsdNumber(clampedCall)} in this pool
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          )}
+            {featuredPool && (
+              <Link
+                href={`/markets/${featuredPool.address.toBase58()}?target=${clampedCall.toFixed(2)}`}
+                className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-royal hover:underline"
+              >
+                Stake on {formatUsdNumber(clampedCall)} in this pool
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            )}
+          </div>
         </div>
       </section>
 
@@ -431,11 +436,12 @@ export default function HomePage() {
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-lg space-y-2.5">
             <h2 className="font-serif text-2xl font-normal leading-tight text-white sm:text-[30px]">
-              Built to plug into any venue, wallet, or research feed.
+              Built to plug into any venue, wallet, or blog post.
             </h2>
             <p className="text-sm leading-relaxed text-[#9CA3AF]">
-              Turn take-profit orders and market calls into shared precision
-              pools with one SDK call.
+              Embed live precision pools inside perp order tickets, wallets, or
+              research posts, and earn programmatic fee share every time your
+              users lock a target.
             </p>
             <div className="pt-2">
               <Link
