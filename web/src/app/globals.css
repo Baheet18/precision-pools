@@ -4,13 +4,14 @@
 
 @layer base {
   html {
-    background-color: #F7F6F2;
-    color: #14191F;
+    background-color: #FFFFFF;
+    color: #0A0B0D;
     -webkit-font-smoothing: antialiased;
   }
 
   body {
     min-height: 100vh;
+    background-color: #FFFFFF;
   }
 }
 
@@ -18,46 +19,78 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Calm overrides for @solana/wallet-adapter-react-ui */
+/* Custom slim emerald range slider */
+input[type="range"].vernier-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: #E5E7EB;
+  outline: none;
+}
+
+input[type="range"].vernier-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 2.5px solid #059669;
+  box-shadow: 0 1px 4px rgba(10, 11, 13, 0.16);
+  cursor: pointer;
+}
+
+input[type="range"].vernier-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 2.5px solid #059669;
+  box-shadow: 0 1px 4px rgba(10, 11, 13, 0.16);
+  cursor: pointer;
+}
+
+/* Public.com-inspired pure black pill overrides for @solana/wallet-adapter-react-ui */
 .wallet-adapter-button-trigger {
-  background-color: #0F766E !important;
+  background-color: #0A0B0D !important;
   color: #FFFFFF !important;
   font-family: var(--font-sans), system-ui, sans-serif !important;
-  font-size: 0.875rem !important;
+  font-size: 0.8125rem !important;
   font-weight: 500 !important;
-  height: 2.375rem !important;
-  padding: 0 1rem !important;
-  border-radius: 0.5rem !important;
+  height: 2.25rem !important;
+  padding: 0 1.125rem !important;
+  border-radius: 999px !important;
   line-height: 1 !important;
   transition: background-color 150ms ease !important;
 }
 
 .wallet-adapter-button-trigger:hover:not([disabled]) {
-  background-color: #115E59 !important;
+  background-color: #1F242D !important;
 }
 
 .wallet-adapter-modal-wrapper {
   background-color: #FFFFFF !important;
-  color: #14191F !important;
-  border: 1px solid #E6E3DC !important;
-  border-radius: 1rem !important;
-  box-shadow: 0 20px 50px rgba(20, 25, 31, 0.14) !important;
+  color: #0A0B0D !important;
+  border: 1px solid #EAECEF !important;
+  border-radius: 1.25rem !important;
+  box-shadow: 0 24px 60px rgba(10, 11, 13, 0.14) !important;
 }
 
 .wallet-adapter-modal-title {
-  color: #14191F !important;
+  color: #0A0B0D !important;
   font-weight: 600 !important;
 }
 
 .wallet-adapter-modal-list .wallet-adapter-button {
-  color: #14191F !important;
-  border-radius: 0.625rem !important;
+  color: #0A0B0D !important;
+  border-radius: 0.75rem !important;
 }
 
 .wallet-adapter-modal-list .wallet-adapter-button:hover {
-  background-color: #F7F6F2 !important;
+  background-color: #F7F8FA !important;
 }
 
 .wallet-adapter-modal-button-close {
-  background-color: #F7F6F2 !important;
+  background-color: #F7F8FA !important;
 }

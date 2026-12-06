@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import type { ReactNode } from "react";
 import { Navbar } from "@/components/Navbar";
 import { WalletProvider } from "@/components/WalletProvider";
@@ -10,7 +10,14 @@ import {
 } from "@/lib/config";
 import "./globals.css";
 
-const sans = Plus_Jakarta_Sans({
+const serif = Newsreader({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const sans = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
@@ -23,32 +30,35 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Precision Pools | Call the Exact Price on Solana",
+  title: "Vernier | Exact Price Markets on Solana",
   description:
-    "Exact-price prediction pools on Solana. Pick the price at expiry, stake on your target, and earn a larger share the closer you land. Closer earns more.",
+    "Predict the exact closing price at expiry. Closer calls take a bigger share of the pool. Closer earns more.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-GB" className={`${sans.variable} ${mono.variable}`}>
+    <html
+      lang="en-GB"
+      className={`${serif.variable} ${sans.variable} ${mono.variable}`}
+    >
       <body className="flex min-h-screen flex-col bg-canvas font-sans text-ink">
         <WalletProvider>
           <Navbar />
-          <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+          <main className="mx-auto w-full max-w-[1180px] flex-1 px-4 py-8 sm:px-6">
             {children}
           </main>
-          <footer className="border-t border-line bg-surface/60">
-            <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <footer className="border-t border-line bg-canvas">
+            <div className="mx-auto flex max-w-[1180px] flex-col gap-3 px-4 py-7 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
               <div>
                 <p className="font-medium text-ink">
-                  Precision Pools (Solana Devnet only)
+                  Vernier (Solana Devnet only)
                 </p>
                 <p className="mt-0.5">
-                  All stakes and payouts use demo test USDC. Closer earns more, settled
-                  by Pyth price feeds via server-side script.
+                  All pools use demo test USDC. Closer earns more, settled via
+                  Pyth Oracle server-side script.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-center gap-5">
                 <a
                   href={explorerAccountUrl(PRECISION_POOLS_PROGRAM_ID)}
                   target="_blank"

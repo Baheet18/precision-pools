@@ -64,7 +64,7 @@ export function CreatePoolModal({
       });
       onCreated();
       onClose();
-      router.push(`/pools/${result.poolAddress.toBase58()}`);
+      router.push(`/markets/${result.poolAddress.toBase58()}`);
     } catch (err) {
       setError(formatProtocolError(err));
     } finally {
@@ -190,7 +190,7 @@ export function CreatePoolModal({
             type="button"
             onClick={handleCreate}
             disabled={!wallet.publicKey || busy || lowSol}
-            className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-white transition hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-white transition hover:bg-ink/85 disabled:cursor-not-allowed disabled:opacity-45"
           >
             {busy ? (
               <>

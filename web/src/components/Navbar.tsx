@@ -4,9 +4,10 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Coins, ExternalLink, Menu, Target, X } from "lucide-react";
+import { ExternalLink, Menu, X } from "lucide-react";
 import { PRECISION_POOLS_PROGRAM_ID, explorerAccountUrl } from "@/lib/config";
 import { FaucetModal } from "./FaucetModal";
+import { VernierLogo } from "./VernierLogo";
 
 const WalletMultiButton = dynamic(
   async () =>
@@ -14,15 +15,15 @@ const WalletMultiButton = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-[38px] w-[142px] animate-pulse rounded-lg bg-line/70" />
+      <div className="h-9 w-[134px] animate-pulse rounded-full bg-tint" />
     ),
   },
 );
 
 const NAV_ITEMS = [
-  { href: "/", label: "Pools" },
-  { href: "/phoenix", label: "Phoenix Plug-in" },
+  { href: "/markets", label: "Markets" },
   { href: "/leaderboard", label: "Leaderboard" },
+  { href: "/builders", label: "Builders" },
 ];
 
 export function Navbar() {
@@ -30,69 +31,71 @@ export function Navbar() {
   const [faucetOpen, setFaucetOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  function isNavActive(href: string): boolean {
+    if (href === "/markets") {
+      return pathname.startsWith("/markets") || pathname.startsWith("/pools");
+    }
+    if (href === "/builders") {
+      return (
+        pathname.startsWith("/builders") ||
+        pathname.startsWith("/venues") ||
+        pathname.startsWith("/phoenix")
+      );
+    }
+    return pathname.startsWith(href);
+  }
+
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-6">
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white">
-                <Target className="h-4 w-4" />
-              </div>
-              <div className="leading-tight">
-                <span className="block text-sm font-semibold tracking-tight text-ink">
-                  Precision Pools
-                </span>
-                <span className="block text-[11px] text-muted">
-                  Closer earns more
-                </span>
-              </div>
-            </Link>
+      <header className="sticky top-0 z-30 border-b border-line bg-canvas/95 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-4 px-4 sm:px-6">
+          <Link href="/" className="flex items-center gap-2.5 text-ink">
+            <VernierLogo className="h-5 w-6" />
+            <span className="text-[18px] font-semibold tracking-tight">
+              Vernier
+            </span>
+          </Link>
 
-            <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
-              {NAV_ITEMS.map((item) => {
-                const active =
-                  item.href === "/"
-                    ? pathname === "/" || pathname.startsWith("/pools")
-                    : pathname.startsWith(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
-                      active
-                        ? "bg-canvas text-ink"
-                        : "text-muted hover:bg-canvas/70 hover:text-ink"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-          </div>
+          <nav
+            className="hidden h-full items-center gap-8 md:flex"
+            aria-label="Main"
+          >
+            {NAV_ITEMS.map((item) => {
+              const active = isNavActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`flex h-full items-center border-b-2 text-sm font-medium transition ${
+                    active
+                      ? "border-ink text-ink"
+                      : "border-transparent text-muted hover:text-ink"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
 
           <div className="flex items-center gap-2">
             <a
               href={explorerAccountUrl(PRECISION_POOLS_PROGRAM_ID)}
               target="_blank"
               rel="noreferrer"
-              className="hidden items-center gap-1.5 rounded-full border border-line bg-canvas px-2.5 py-1 text-xs font-medium text-muted transition hover:border-accent/40 hover:text-ink lg:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full bg-tint px-3 py-1.5 text-xs font-medium text-ink/80 transition hover:bg-line/70 lg:inline-flex"
               title="View deployed program on Solana Devnet Explorer"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               Devnet
-              <ExternalLink className="h-3 w-3 opacity-70" />
             </a>
 
             <button
               type="button"
               onClick={() => setFaucetOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-xs font-medium text-ink transition hover:border-accent/40 hover:bg-canvas sm:text-sm"
+              className="rounded-full border border-[#D5D9E0] bg-canvas px-4 py-1.5 text-xs font-medium text-ink transition hover:border-ink/40 hover:bg-tint sm:text-[13px]"
             >
-              <Coins className="h-3.5 w-3.5 text-accent" />
-              <span className="hidden sm:inline">Test USDC Faucet</span>
-              <span className="sm:hidden">Faucet</span>
+              Faucet
             </button>
 
             <div className="hidden sm:block">
@@ -102,7 +105,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="rounded-lg border border-line p-2 text-muted hover:bg-canvas hover:text-ink md:hidden"
+              className="rounded-full border border-line p-2 text-muted hover:bg-tint hover:text-ink md:hidden"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? (
@@ -115,20 +118,17 @@ export function Navbar() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="border-t border-line bg-surface px-4 py-3 md:hidden">
+          <div className="border-t border-line bg-canvas px-4 py-3 md:hidden">
             <nav className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
-                const active =
-                  item.href === "/"
-                    ? pathname === "/" || pathname.startsWith("/pools")
-                    : pathname.startsWith(item.href);
+                const active = isNavActive(item.href);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`rounded-lg px-3 py-2 text-sm font-medium ${
-                      active ? "bg-canvas text-ink" : "text-muted"
+                    className={`rounded-xl px-3 py-2 text-sm font-medium ${
+                      active ? "bg-tint text-ink" : "text-muted"
                     }`}
                   >
                     {item.label}

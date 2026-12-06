@@ -9,27 +9,30 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        canvas: "#F7F6F2",
+        canvas: "#FFFFFF",
         surface: "#FFFFFF",
-        ink: "#14191F",
-        muted: "#59626D",
-        line: "#E6E3DC",
+        tint: "#F7F8FA",
+        ink: "#0A0B0D",
+        muted: "#6B7280",
+        line: "#EAECEF",
         accent: {
-          DEFAULT: "#0F766E",
-          light: "#CCFBF1",
-          dark: "#115E59",
+          DEFAULT: "#059669",
+          light: "#ECFDF5",
+          dark: "#047857",
         },
         warm: {
-          DEFAULT: "#B45309",
+          DEFAULT: "#D97706",
           light: "#FEF3C7",
         },
+        royal: "#0052FF",
       },
       fontFamily: {
+        serif: ["var(--font-serif)", "Iowan Old Style", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       boxShadow: {
-        card: "0 1px 2px rgba(20, 25, 31, 0.04), 0 4px 12px rgba(20, 25, 31, 0.03)",
+        card: "0 1px 2px rgba(10, 11, 13, 0.03)",
       },
     },
   },
